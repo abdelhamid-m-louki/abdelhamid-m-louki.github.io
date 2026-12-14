@@ -1,42 +1,19 @@
 {
-  "name": "Portfolio",
-  "short_name": "Portfolio",
-  "description": "Portfolio et blog éditorial",
+  "name": "Abdel-hamid Mahamat Louki — Cybersécurité",
+  "short_name": "AM Louki",
+  "description": "Portfolio cybersécurité, infrastructures et Cloud — Stage PFE 2027",
   "lang": "fr",
   "start_url": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#0A0A0A",
-  "theme_color": "#0A0A0A",
-  "categories": ["portfolio", "blog", "education"],
+  "background_color": "#f5f6f2",
+  "theme_color": "#f5f6f2",
+  "categories": ["portfolio", "security", "education"],
   "icons": [
-    {
-      "src": "/assets/icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/assets/icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ],
   "shortcuts": [
-    {
-      "name": "Blog",
-      "short_name": "Blog",
-      "description": "Lire les derniers articles",
-      "url": "/blog/index.html",
-      "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96" }]
-    },
-    {
-      "name": "Projets",
-      "short_name": "Projets",
-      "description": "Voir les projets",
-      "url": "/projets.html",
-      "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96" }]
-    }
+    { "name": "Projets", "short_name": "Projets", "url": "/projets.html", "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Contact", "short_name": "Contact", "url": "/contact.html", "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96" }] }
   ]
 }

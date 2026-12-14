@@ -1,20 +1,6 @@
-# ============================================================
-# .vercelignore — Vercel ne déploie QUE l'API (/api/*)
-# Le frontend statique est servi par GitHub Pages (votre-domaine.fr).
-# NB : motifs ancrés à la racine avec "/" pour ne pas exclure
-# des chemins sous /api/ (ex. /api/data/ doit rester déployé).
-# ============================================================
-
-# Déploiement Vercel complet :
-# - le frontend statique (HTML, CSS, JS, assets) est déployé ;
-# - seules les ressources inutiles au runtime sont exclues.
-
-# Ressources non servies / lourdes
-/docs/
-/supabase/
+# Le site statique est publié via GitHub Pages.
+# Vercel héberge uniquement la fonction de contact et les fichiers publics nécessaires.
 /node_modules/
-
-# Fichiers sensibles / méta dépôt
 /.env
 /.env.example
 /.gitignore

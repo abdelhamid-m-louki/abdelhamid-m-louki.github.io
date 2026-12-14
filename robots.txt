@@ -1,9 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /scripts/storage/
 
-# Bloquer les crawlers d'IA trop agressifs
 User-agent: GPTBot
 Disallow: /
 
@@ -13,8 +10,4 @@ Disallow: /
 User-agent: anthropic-ai
 Disallow: /
 
-# Sitemap
 Sitemap: https://amlouki.me/sitemap.xml
-
-# Délai de crawl recommandé
-Crawl-delay: 2

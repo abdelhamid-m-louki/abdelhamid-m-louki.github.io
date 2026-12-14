@@ -3,10 +3,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
-    "api/ia.js": { "maxDuration": 30 },
-    "api/contact.js": { "maxDuration": 30 },
-    "api/upload.js": { "maxDuration": 30 },
-    "api/data/[collection].js": { "maxDuration": 15 }
+    "api/contact.js": { "maxDuration": 30 }
   },
   "git": {
     "deploymentEnabled": {

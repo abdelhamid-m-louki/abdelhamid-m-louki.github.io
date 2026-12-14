@@ -13,10 +13,10 @@ export default async function handler(req, res) {
   }
 
   const corps = req.body || {};
-  const nom = String(corps.nom || '').trim();
+  const nom = String(corps.nom || '').trim().replace(/[\r\n]+/g, ' ');
   const email = String(corps.email || '').trim();
   const nomSite = process.env.SITE_NAME || 'le site';
-  const sujet = String(corps.sujet || corps.objet || '').trim() || `Message depuis ${nomSite}`;
+  const sujet = String(corps.sujet || corps.objet || '').trim().replace(/[\r\n]+/g, ' ') || `Message depuis ${nomSite}`;
   const message = String(corps.message || '').trim();
 
   // Honeypot : champ rempli = bot → faux succès silencieux
@@ -33,8 +33,12 @@ export default async function handler(req, res) {
   if (sujet.length > 200) {
     return res.status(400).json({ erreur: 'Sujet invalide.' });
   }
-  if (!message || message.length > 5000) {
-    return res.status(400).json({ erreur: 'Message invalide (requis, max 5000 caractères).' });
+  if (message.length < 20 || message.length > 5000) {
+    return res.status(400).json({ erreur: 'Message invalide (20 à 5000 caractères).' });
+  }
+
+  if (corps.rgpd !== true) {
+    return res.status(400).json({ erreur: 'Le consentement est requis pour traiter votre demande.' });
   }
 
   const cle = process.env.RESEND_API_KEY;

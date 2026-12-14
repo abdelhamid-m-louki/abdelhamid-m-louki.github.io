@@ -1,6 +1,8 @@
 /** CORS — origines autorisées à appeler l'API (configurées via ALLOWED_ORIGINS) */
 
 const ORIGINES_DEFAUT = [
+  'https://amlouki.me',
+  'https://www.amlouki.me',
   'http://localhost:3000',
   'http://127.0.0.1:3000',
 ];
@@ -18,8 +20,8 @@ export function appliquerCors(req, res) {
     res.setHeader('Access-Control-Allow-Origin', origine);
     res.setHeader('Vary', 'Origin');
   }
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('Access-Control-Max-Age', '86400');
 }
 

@@ -1,408 +1,74 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr" data-titre="Projets" data-url="/projets.html">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projets</title>
-  <meta name="description" content="" data-contenu="site-meta-description">
+  <title>Projets de Cybersécurité — Abdel-hamid Mahamat Louki</title>
+  <meta name="description" content="Quatre projets de cybersécurité : infrastructure hybride AtlasLog, SOC Wazuh sur AWS, architecture OPNsense et PKI hiérarchique avec WireGuard.">
   <meta name="robots" content="index, follow">
-  <meta property="og:type"        content="website">
-  <meta property="og:image"       content="/assets/og-defaut.jpg">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Oswald:wght@400;600;700&family=Courier+Prime:wght@400;700&display=swap" media="print" onload="this.media='all'">
-
-  <link rel="stylesheet" href="/styles/tokens/variables.css">
-  <link rel="stylesheet" href="/styles/tokens/reset.css">
-  <link rel="stylesheet" href="/styles/tokens/typographie.css">
-  <link rel="stylesheet" href="/styles/layouts/disposition.css">
-  <link rel="stylesheet" href="/styles/components/textures.css">
-  <link rel="stylesheet" href="/styles/components/navigation.css">
-  <link rel="stylesheet" href="/styles/components/formulaires.css">
-  <link rel="stylesheet" href="/styles/components/responsive.css">
-  <link rel="stylesheet" href="/styles/components/utilitaires.css">
-  <link rel="stylesheet" href="/styles/components/cartes.css">
-
-  <style>
-    .projets-header {
-      padding: calc(var(--hauteur-nav) + var(--espace-16)) 0 var(--espace-12);
-      border-bottom: var(--bordure-tres-forte);
-      background: var(--couleur-fond);
-    }
-
-    .projets-filtres {
-      display: flex;
-      align-items: center;
-      gap: var(--espace-3);
-      flex-wrap: wrap;
-      margin-top: var(--espace-8);
-      padding-top: var(--espace-6);
-      border-top: var(--bordure-fine);
-    }
-
-    .filtre-btn {
-      padding: var(--espace-2) var(--espace-4);
-      font-family: var(--police-condensee);
-      font-size: var(--taille-xs);
-      font-weight: 600;
-      letter-spacing: var(--espacement-large);
-      text-transform: uppercase;
-      color: var(--texte-tertiaire);
-      background: var(--couleur-fond-alt);
-      border: var(--bordure-forte);
-      cursor: pointer;
-      transition: all var(--transition-rapide);
-    }
-
-    .filtre-btn:hover { color: var(--texte-primaire); background: var(--couleur-accent-tache); border-color: var(--couleur-accent-sombre); }
-    .filtre-btn.actif { background: var(--couleur-encre); color: var(--couleur-fond); border-color: var(--couleur-encre); }
-
-    .projets-grille {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      border: var(--bordure-forte);
-      margin-top: var(--espace-12);
-    }
-
-    .projets-grille .carte-projet {
-      border: none;
-      border-right: var(--bordure-forte);
-      border-bottom: var(--bordure-forte);
-    }
-
-    .projets-grille .carte-projet:nth-child(3n) { border-right: none; }
-    .projets-grille .carte-projet:nth-last-child(-n+3):nth-child(3n+1),
-    .projets-grille .carte-projet:nth-last-child(-n+3):nth-child(3n+2),
-    .projets-grille .carte-projet:nth-last-child(-n+3):nth-child(3n) { border-bottom: none; }
-
-    .projet-vedette-full {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      border-right: none;
-    }
-
-    .projet-vedette-full .carte-projet-image {
-      aspect-ratio: unset;
-      height: 100%;
-      min-height: 360px;
-    }
-
-    .projet-vedette-full .carte-projet-corps {
-      padding: var(--espace-10);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .projet-vedette-full .carte-projet-titre { font-size: var(--taille-3xl); }
-
-    @media (max-width: 1023px) {
-      .projets-grille { grid-template-columns: repeat(2, 1fr); }
-      .projets-grille .carte-projet:nth-child(3n) { border-right: var(--bordure-forte); }
-      .projets-grille .carte-projet:nth-child(2n) { border-right: none; }
-      .projet-vedette-full { grid-template-columns: 1fr; }
-      .projet-vedette-full .carte-projet-image { min-height: 280px; }
-    }
-
-    @media (max-width: 767px) {
-      .projets-grille { grid-template-columns: 1fr; }
-      .projets-grille .carte-projet { border-right: none !important; }
-    }
-  </style>
-
-  <script src="/config.js"></script>
-  <script src="/scripts/site-parametres.js"></script>
-  
+  <meta name="theme-color" content="#f5f6f2">
+  <link rel="canonical" href="https://amlouki.me/projets.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projets de Cybersécurité — Abdel-hamid Mahamat Louki">
+  <meta property="og:description" content="Architectures sécurisées, détection, haute disponibilité et confiance numérique.">
+  <meta property="og:url" content="https://amlouki.me/projets.html">
+  <meta property="og:image" content="https://amlouki.me/assets/og-defaut.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Projets",
-    "description": "",
-    "url": "",
-    "creator": { "@type": "Person", "@id": "#personne", "name": "" }
-  }
-  </script>
+  <link rel="stylesheet" href="/styles/main.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header"><div class="container nav-wrap">
+    <a class="brand" href="/" aria-label="Abdel-hamid Mahamat Louki — Accueil"><span class="brand-mark" aria-hidden="true">AM</span><span class="brand-text"><strong>MAHAMAT LOUKI</strong><small>CYBERSÉCURITÉ</small></span></a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="navigation-principale" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="navigation-principale" data-navigation data-open="false" aria-label="Navigation principale"><a href="/">Accueil</a><a href="/projets.html">Projets</a><a href="/a-propos.html">À propos</a><a href="/cv.html">CV</a><a class="nav-cta" href="/contact.html">Me contacter</a></nav>
+  </div></header>
 
-  <!-- Navigation -->
-  <header class="en-tete" role="banner" id="en-tete-principal">
-    <div class="conteneur">
-      <div class="en-tete-masthead">
-        <a href="/admin/connexion.html" class="lien-admin-discret" aria-label="Administration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></a>
-        <a href="/" class="logo-journal" aria-label="Accueil"><span data-contenu="site-nom">Portfolio</span></a>
-        <span class="sous-titre-journal" data-contenu="slogan"></span>
-        <button class="bouton-hamburger" id="btn-hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
+  <main id="contenu">
+    <header class="page-hero">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Fil d’Ariane"><li><a href="/">Accueil</a></li><li aria-hidden="true">/</li><li aria-current="page">Projets</li></ol>
+        <div class="kicker">Projets de cybersécurité</div>
+        <h1>Quatre architectures.<br>Une même exigence.</h1>
+        <p class="lead">Des projets centrés sur la sécurité dès la conception : séparer les zones de confiance, réduire la surface d’attaque, détecter les incidents et documenter les choix techniques.</p>
       </div>
-    </div>
-    <nav class="nav-rubriques" aria-label="Navigation principale">
-      <div class="conteneur">
-        <div class="nav-rubriques-interieur" role="list">
-          <a href="/"                class="nav-lien" role="listitem">Accueil</a>
-          <a href="/a-propos.html"   class="nav-lien" role="listitem">À propos</a>
-          <a href="/projets.html"    class="nav-lien actif" role="listitem" aria-current="page">Projets</a>
-          <a href="/blog/index.html" class="nav-lien" role="listitem">Blog</a>
-          <a href="/contact.html"    class="nav-lien" role="listitem">Contact</a>
-        </div>
-      </div>
-    </nav>
-  </header>
-  <div class="menu-mobile" id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-    <div class="menu-mobile-en-tete"><span class="logo-journal" style="font-size:var(--taille-xl)" data-contenu="site-nom">Portfolio</span><button class="btn btn-contour btn-icone" id="btn-fermer-menu" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <nav class="menu-mobile-nav"><a href="/" class="menu-mobile-lien">Accueil</a><a href="/a-propos.html" class="menu-mobile-lien">À propos</a><a href="/projets.html" class="menu-mobile-lien">Projets</a><a href="/blog/index.html" class="menu-mobile-lien">Blog</a><a href="/contact.html" class="menu-mobile-lien">Contact</a></nav>
-  </div>
-  <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
+    </header>
 
-  <main id="contenu-principal" role="main">
-
-    <!-- En-tête projets -->
-    <div class="projets-header">
-      <div class="conteneur">
-        <nav aria-label="Fil d'Ariane">
-          <ol style="display:flex;align-items:center;gap:var(--espace-2);list-style:none;margin:0 0 var(--espace-6);padding:0;font-family:var(--police-mono);font-size:var(--taille-xs);color:var(--texte-tertiaire);letter-spacing:var(--espacement-large);text-transform:uppercase;">
-            <li><a href="/" style="color:var(--texte-tertiaire);text-decoration:none;">Accueil</a></li>
-            <li style="opacity:0.5;">/</li>
-            <li aria-current="page" style="color:var(--texte-secondaire);">Projets</li>
-          </ol>
-        </nav>
-
-        <div style="display:grid;grid-template-columns:1fr auto;gap:var(--espace-8);align-items:flex-end;flex-wrap:wrap;">
-          <div>
-            <h1 class="titre-grand" style="margin-bottom:var(--espace-4);">
-              Projets <em>Sélectionnés</em>
-            </h1>
-            <p class="chapeau" style="max-width:52ch;">
-              Un ensemble de réalisations au croisement du code,
-              du design et de l'ingénierie produit.
-              <span id="compteur-projets" style="font-size:var(--taille-base);font-style:normal;color:var(--texte-tertiaire);margin-left:var(--espace-2);" aria-live="polite"></span>
-            </p>
-          </div>
-          <div>
-            <a href="/contact.html" class="btn btn-primaire">
-              Discutons d'un projet
-            </a>
-          </div>
-        </div>
-
-        <!-- Filtres par catégorie -->
-        <div class="projets-filtres" role="group" aria-label="Filtrer les projets par catégorie" id="filtres-categories">
-          <button class="filtre-btn actif" data-cat="" aria-pressed="true">Tous</button>
-          <!-- Catégories ajoutées dynamiquement -->
-        </div>
-      </div>
-    </div>
-
-    <!-- Grille de projets -->
-    <div style="background:var(--couleur-fond-alt);">
-      <div class="conteneur" style="padding-top:var(--espace-8);padding-bottom:var(--espace-20);">
-        <div
-          id="grille-projets"
-          class="projets-grille"
-          role="list"
-          aria-label="Liste des projets"
-          aria-live="polite"
-        >
-          <!-- Squelettes de chargement -->
-          <div class="carte-projet squelette-carte" role="listitem" aria-label="Chargement" aria-busy="true">
-            <div class="squelette-image" style="aspect-ratio:16/10;"></div>
-            <div class="carte-projet-corps"><div class="squelette-texte squelette-court"></div><div class="squelette-texte squelette-long"></div></div>
-          </div>
-          <div class="carte-projet squelette-carte" role="listitem" aria-label="Chargement" aria-busy="true">
-            <div class="squelette-image" style="aspect-ratio:16/10;"></div>
-            <div class="carte-projet-corps"><div class="squelette-texte squelette-court"></div><div class="squelette-texte squelette-long"></div></div>
-          </div>
-          <div class="carte-projet squelette-carte" role="listitem" aria-label="Chargement" aria-busy="true">
-            <div class="squelette-image" style="aspect-ratio:16/10;"></div>
-            <div class="carte-projet-corps"><div class="squelette-texte squelette-court"></div><div class="squelette-texte squelette-long"></div></div>
-          </div>
-        </div>
-
-        <!-- Message vide -->
-        <div id="msg-vide" style="display:none;text-align:center;padding:var(--espace-20);font-family:var(--police-mono);font-size:var(--taille-sm);color:var(--texte-tertiaire);letter-spacing:var(--espacement-large);">
-          Aucun projet dans cette catégorie.
-        </div>
-      </div>
-    </div>
-
-    <!-- CTA bas de page -->
-    <section class="section-contact" aria-labelledby="projets-cta-titre">
-      <div class="conteneur">
-        <div class="contact-contenu">
-          <span class="kicker" style="color:var(--couleur-accent);">Collaborons</span>
-          <h2 id="projets-cta-titre" class="titre-grand" style="color:var(--couleur-fond);margin-top:var(--espace-4);margin-bottom:var(--espace-6);">
-            Votre projet mérite<br><em>d'être bien fait.</em>
-          </h2>
-          <div style="display:flex;gap:var(--espace-4);flex-wrap:wrap;">
-            <a href="/contact.html" class="btn btn-accent btn-lg">Démarrer un projet</a>
-            <a href="/a-propos.html" class="btn btn-contour btn-lg" style="border-color:rgba(240,235,224,0.4);color:var(--couleur-fond);">En savoir plus</a>
-          </div>
+    <section class="section" aria-label="Liste des projets">
+      <div class="container">
+        <div class="projects-grid" data-project-list>
+          <noscript><ul class="noscript-list">
+            <li><a href="/projets/atlaslog-infrastructure-hybride.html">AtlasLog — Infrastructure hybride sécurisée</a></li>
+            <li><a href="/projets/cloud-soc-wazuh.html">Architecture Cloud sécurisée & SOC Wazuh</a></li>
+            <li><a href="/projets/architecture-opnsense.html">Architecture réseau sécurisée — OPNsense</a></li>
+            <li><a href="/projets/pki-wireguard.html">PKI hiérarchique & communications sécurisées</a></li>
+          </ul></noscript>
         </div>
       </div>
     </section>
 
+    <section class="section-sm section-surface" aria-labelledby="demarche-titre">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">Méthode</div><h2 id="demarche-titre">Une démarche lisible.</h2></div><p>Chaque étude de cas distingue le contexte, l’architecture, les contrôles de sécurité et les enseignements techniques.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card"><div class="skill-icon">01</div><h3>Concevoir</h3><p>Traduire les besoins en zones, flux, services et exigences de disponibilité.</p></article>
+          <article class="skill-card"><div class="skill-icon">02</div><h3>Sécuriser</h3><p>Appliquer filtrage, chiffrement, gestion des identités et durcissement des accès.</p></article>
+          <article class="skill-card"><div class="skill-icon">03</div><h3>Valider</h3><p>Expérimenter les scénarios, observer les journaux et analyser les alertes.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark"><div class="container cta-panel"><div><div class="kicker">Échange technique</div><h2>Une question sur une architecture ?</h2><p>Je serais heureux de détailler les choix réalisés et les enseignements tirés.</p></div><a class="btn btn-accent" href="/contact.html">Me contacter <span aria-hidden="true">↗</span></a></div></section>
   </main>
 
-  <footer class="pied-de-page" role="contentinfo">
-    <div class="conteneur">
-      <div class="pied-bas" style="margin-top:0;padding-top:0;border-top:none;">
-        <p class="pied-copyright">&copy; <span data-contenu="annee-copyright">2024</span> <span data-contenu="auteur-nom"></span>. Tous droits réservés.</p>
-        <p class="pied-copyright">
-          <a href="/mentions-legales.html" style="color:inherit;">Mentions légales</a> &middot;
-          <a href="/confidentialite.html"  style="color:inherit;">Confidentialité</a> &middot;
-          <a href="/sitemap.xml"           style="color:inherit;">Plan du site</a> &middot;
-          <a href="/" style="color:inherit;">Accueil</a>
-        </p>
-      </div>
-    </div>
-  </footer>
-
-  <button class="btn-haut-page" id="btn-haut-page" aria-label="Retourner en haut" hidden>
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-  </button>
-
-  <script type="module" src="/scripts/app.js"></script>
-  <script type="module">
-    import stockage, { COLLECTIONS } from '/scripts/storage/storage-manager.js';
-    import { echapper, Transformateurs } from '/scripts/app.js';
-    import seo from '/scripts/seo/seo.js';
-
-    let tousProjets = [];
-    let categorieActive = '';
-
-    seo.configurer({
-      titre: 'Projets sélectionnés',
-      description: (window.CONFIG && (window.CONFIG.SITE_META_DESCRIPTION || window.CONFIG.SITE_DESCRIPTION)) || '',
-      type: 'website',
-      fil: [{ nom: 'Accueil', url: '/' }, { nom: 'Projets' }],
-    });
-
-    async function chargerProjets() {
-      try {
-        const { donnees, total } = await stockage.obtenirTous(COLLECTIONS.PROJETS, {
-          filtres: { statut: 'publié' },
-          tri: 'ordre',
-          ordre: 'asc',
-        });
-        tousProjets = donnees || [];
-
-        document.getElementById('compteur-projets').textContent =
-          `— ${total} projet${total > 1 ? 's' : ''}`;
-
-        // Construire les filtres de catégorie
-        const categories = [...new Set(tousProjets.map(p => p.categorie).filter(Boolean))];
-        const conteneurFiltres = document.getElementById('filtres-categories');
-        categories.forEach(cat => {
-          const btn = document.createElement('button');
-          btn.className = 'filtre-btn';
-          btn.dataset.cat = cat;
-          btn.textContent = cat;
-          btn.setAttribute('aria-pressed', 'false');
-          conteneurFiltres.appendChild(btn);
-        });
-
-        conteneurFiltres.addEventListener('click', e => {
-          const btn = e.target.closest('.filtre-btn');
-          if (!btn) return;
-          categorieActive = btn.dataset.cat;
-          conteneurFiltres.querySelectorAll('.filtre-btn').forEach(b => {
-            b.classList.toggle('actif', b === btn);
-            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-          });
-          afficherProjets();
-        });
-
-        afficherProjets();
-      } catch (err) {
-        console.error('[Projets] Erreur :', err.message);
-        document.getElementById('grille-projets').innerHTML =
-          '<div style="grid-column:1/-1;padding:var(--espace-8);text-align:center;font-family:var(--police-mono);font-size:var(--taille-xs);color:var(--couleur-erreur);">Impossible de charger les projets.</div>';
-      }
-    }
-
-    function afficherProjets() {
-      const grille  = document.getElementById('grille-projets');
-      const msgVide = document.getElementById('msg-vide');
-
-      const filtres = categorieActive
-        ? tousProjets.filter(p => p.categorie === categorieActive)
-        : tousProjets;
-
-      if (!filtres.length) {
-        grille.innerHTML = '';
-        msgVide.style.display = 'block';
-        return;
-      }
-      msgVide.style.display = 'none';
-
-      grille.innerHTML = filtres.map((projet, index) => {
-        const slug   = projet.slug || Transformateurs.slugifier(projet.titre);
-        const estVedette = projet.vedette && index === 0 && !categorieActive;
-        const numStr = String(index + 1).padStart(2, '0');
-
-        return `
-          <article class="carte-projet${estVedette ? ' projet-vedette-full' : ''}"
-                   role="listitem"
-                   itemscope itemtype="https://schema.org/CreativeWork"
-                   data-animer data-delai="${Math.min(index * 80, 400)}">
-            <div class="carte-projet-lien-complet">
-              <div class="carte-projet-image">
-                ${projet.image
-                  ? `<img src="${echapper(projet.image)}"
-                          alt="${echapper(projet.titre)}"
-                          loading="${index < 3 ? 'eager' : 'lazy'}"
-                          decoding="async"
-                          width="600" height="375"
-                          itemprop="image">`
-                  : `<div class="image-placeholder" aria-hidden="true">
-                       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                     </div>`
-                }
-                <div class="carte-projet-numero" aria-hidden="true">${numStr}</div>
-              </div>
-              <div class="carte-projet-corps">
-                <div class="carte-projet-categorie" itemprop="genre">${echapper(projet.categorie || 'Projet')}</div>
-                <h2 class="carte-projet-titre" itemprop="name">${echapper(projet.titre)}</h2>
-                <p class="carte-projet-description">${echapper(projet.description_courte || '')}</p>
-                <div class="carte-projet-pied">
-                  <div class="technos" aria-label="Technologies">
-                    ${(projet.technologies || []).slice(0, 4).map(t =>
-                      `<span class="techno-tag" itemprop="keywords">${echapper(t)}</span>`
-                    ).join('')}
-                  </div>
-                  <div style="display:flex;align-items:center;gap:var(--espace-3);">
-                    ${projet.url_demo ? `<a href="${echapper(projet.url_demo)}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-xs" aria-label="Démo de ${echapper(projet.titre)}">Démo</a>` : ''}
-                    ${projet.url_code ? `<a href="${echapper(projet.url_code)}" target="_blank" rel="noopener noreferrer" class="btn btn-contour btn-xs" aria-label="Code de ${echapper(projet.titre)}">Code</a>` : ''}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>`;
-      }).join('');
-
-      // Réinitialise les animations
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            const d = parseInt(e.target.dataset.delai || 0);
-            setTimeout(() => e.target.classList.add('visible'), d);
-            obs.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      grille.querySelectorAll('[data-animer]').forEach(el => obs.observe(el));
-    }
-
-    document.addEventListener('DOMContentLoaded', chargerProjets);
-  </script>
-
+  <footer class="site-footer"><div class="container"><div class="footer-grid">
+    <div><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">AM</span><span class="brand-text"><strong>MAHAMAT LOUKI</strong><small>CYBERSÉCURITÉ</small></span></a><p class="footer-description">Élève ingénieur en cybersécurité — sécurité des infrastructures, intégration de solutions et Cloud.</p></div>
+    <div><h2 class="footer-title">Navigation</h2><nav class="footer-links" aria-label="Navigation de pied de page"><a href="/projets.html">Projets</a><a href="/a-propos.html">À propos</a><a href="/cv.html">CV</a><a href="/contact.html">Contact</a></nav></div>
+    <div><h2 class="footer-title">Me suivre</h2><div class="footer-links"><a href="https://github.com/dirdaymi" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/amlouki" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:am.louki@outlook.fr">Email</a></div></div>
+  </div><div class="footer-bottom"><p>© <span data-current-year>2026</span> Abdel-hamid Mahamat Louki.</p><p><a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a></p></div></div></footer>
+  <script type="module" src="/scripts/main.js"></script>
 </body>
 </html>

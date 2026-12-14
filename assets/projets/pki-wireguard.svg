@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+  <title id="title">PKI hiérarchique et WireGuard</title><desc id="desc">Une autorité racine isolée signe une autorité intermédiaire qui délivre les certificats utilisés pour sécuriser des tunnels WireGuard.</desc>
+  <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#293832"/></pattern></defs>
+  <rect width="800" height="450" fill="#111a18"/><rect width="800" height="450" fill="url(#grid)" opacity=".65"/>
+  <text x="42" y="50" fill="#e4bd00" font-family="monospace" font-size="12" letter-spacing="2">OPENSSL / PKI / WIREGUARD</text><text x="42" y="83" fill="#f5f6f2" font-family="Arial,sans-serif" font-size="25" font-weight="700">Établir une chaîne de confiance</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="55" y="130" width="195" height="90" rx="11" fill="#25342e" stroke="#e4bd00" stroke-dasharray="6 4"/><text x="152" y="161" text-anchor="middle" fill="#e4bd00" font-family="monospace" font-size="10">AIR-GAP</text><text x="152" y="188" text-anchor="middle" fill="#f5f6f2" font-size="17" font-weight="700">CA RACINE</text><text x="152" y="207" text-anchor="middle" fill="#aebbb3" font-size="10">Autorité hors ligne</text>
+    <rect x="303" y="130" width="195" height="90" rx="11" fill="#e4bd00"/><text x="400" y="169" text-anchor="middle" fill="#111a18" font-size="17" font-weight="700">CA INTERMÉDIAIRE</text><text x="400" y="193" text-anchor="middle" fill="#111a18" font-size="10">Délivrance · Renouvellement</text>
+    <rect x="550" y="130" width="195" height="90" rx="11" fill="#25342e" stroke="#60756a"/><text x="647" y="169" text-anchor="middle" fill="#f5f6f2" font-size="17" font-weight="700">CERTIFICATS</text><text x="647" y="193" text-anchor="middle" fill="#aebbb3" font-size="10">Serveurs · Clients · TLS</text>
+    <path d="M400 220V260M180 260H620M180 260V287M400 260V287M620 260V287" fill="none" stroke="#82938a" stroke-width="2"/>
+    <rect x="88" y="287" width="185" height="65" rx="10" fill="#25342e" stroke="#60756a"/><text x="180" y="315" text-anchor="middle" fill="#f5f6f2" font-size="14" font-weight="700">PAIR WIREGUARD A</text><text x="180" y="336" text-anchor="middle" fill="#aebbb3" font-size="10">Identité vérifiée</text>
+    <rect x="307" y="287" width="185" height="65" rx="10" fill="#29473c" stroke="#4c8b73"/><text x="400" y="315" text-anchor="middle" fill="#bce1d1" font-size="14" font-weight="700">TUNNEL CHIFFRÉ</text><text x="400" y="336" text-anchor="middle" fill="#bce1d1" font-size="10">Communication sécurisée</text>
+    <rect x="527" y="287" width="185" height="65" rx="10" fill="#25342e" stroke="#60756a"/><text x="620" y="315" text-anchor="middle" fill="#f5f6f2" font-size="14" font-weight="700">PAIR WIREGUARD B</text><text x="620" y="336" text-anchor="middle" fill="#aebbb3" font-size="10">Identité vérifiée</text>
+  </g>
+  <g stroke="#e4bd00" stroke-width="2" fill="none"><path d="M250 175H303"/><path d="M498 175H550"/></g><g fill="#e4bd00"><path d="M296 169L306 175L296 181Z"/><path d="M543 169L553 175L543 181Z"/></g>
+  <text x="42" y="424" fill="#82938a" font-family="monospace" font-size="10">SCHÉMA DE SYNTHÈSE · CONFIANCE ET CHIFFREMENT</text><text x="758" y="424" text-anchor="end" fill="#e4bd00" font-family="monospace" font-size="10">04 / 04</text>
+</svg>

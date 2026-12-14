@@ -1,602 +1,206 @@
 ﻿<!DOCTYPE html>
-<html lang="fr" dir="ltr" data-titre="{auteur} — Portfolio & Blog" data-url="/" data-image="/assets/og-accueil.jpg">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
-  <!-- SEO Primaire — injecté depuis la base (scripts/site-parametres.js) -->
-  <title>Portfolio &amp; Blog</title>
-  <meta name="description" content="" data-contenu="site-meta-description">
-  <meta name="generator" content="Portfolio Éditorial CMS">
-  <meta name="theme-color" content="#0A0A0A">
-
-  <!-- Open Graph -->
-  <meta property="og:type"        content="website">
-  <meta property="og:image"       content="/assets/og-accueil.jpg">
-  <meta property="og:image:width"  content="1200">
+  <title>Abdel-hamid Mahamat Louki — Élève ingénieur en Cybersécurité</title>
+  <meta name="description" content="Portfolio d’Abdel-hamid Mahamat Louki, élève ingénieur en cybersécurité à Casablanca. Projets en sécurité des infrastructures, Cloud, réseaux et PKI. Recherche stage PFE de 6 mois en 2027.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f5f6f2">
+  <link rel="canonical" href="https://amlouki.me/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abdel-hamid Mahamat Louki — Cybersécurité">
+  <meta property="og:description" content="Sécurité des infrastructures, intégration de solutions et Cloud. Recherche stage PFE — 6 mois — 2027.">
+  <meta property="og:url" content="https://amlouki.me/">
+  <meta property="og:image" content="https://amlouki.me/assets/og-accueil.jpg">
+  <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-
-  <!-- Twitter Cards -->
-  <meta name="twitter:card"    content="summary_large_image">
-
-  <!-- Icônes et manifeste -->
+  <meta property="og:image:alt" content="Portfolio cybersécurité d’Abdel-hamid Mahamat Louki">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-
-  <!-- Polices : préchargement critique -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style"
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Oswald:wght@400;600;700&family=Courier+Prime:wght@400;700&display=swap">
-  <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Oswald:wght@400;600;700&family=Courier+Prime:wght@400;700&display=swap"
-        media="print" onload="this.media='all'">
-
-  <!-- CSS — Architecture modulaire -->
-  <link rel="stylesheet" href="/styles/tokens/variables.css">
-  <link rel="stylesheet" href="/styles/tokens/reset.css">
-  <link rel="stylesheet" href="/styles/tokens/typographie.css">
-  <link rel="stylesheet" href="/styles/layouts/disposition.css">
-  <link rel="stylesheet" href="/styles/components/textures.css">
-  <link rel="stylesheet" href="/styles/components/navigation.css">
-  <link rel="stylesheet" href="/styles/components/formulaires.css">
-  <link rel="stylesheet" href="/styles/components/responsive.css">
-  <link rel="stylesheet" href="/styles/components/utilitaires.css">
-  <link rel="stylesheet" href="/styles/components/cartes.css">
-  <link rel="stylesheet" href="/styles/pages/accueil.css">
-
-  <!-- JSON-LD — injecté dynamiquement (WebSite + Person) -->
-
-  <!-- Configuration globale (non-secrète) -->
-  <script src="/config.js"></script>
-  <script src="/scripts/site-parametres.js"></script>
+  <link rel="stylesheet" href="/styles/main.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abdel-hamid Mahamat Louki",
+    "url": "https://amlouki.me/",
+    "image": "https://amlouki.me/assets/images/portrait.png",
+    "jobTitle": "Élève ingénieur en Cybersécurité",
+    "description": "Élève ingénieur en cybersécurité spécialisé en sécurité des infrastructures, intégration de solutions et Cloud.",
+    "email": "mailto:am.louki@outlook.fr",
+    "address": { "@type": "PostalAddress", "addressLocality": "Casablanca", "addressCountry": "MA" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Université Mundiapolis" },
+    "sameAs": ["https://github.com/dirdaymi", "https://www.linkedin.com/in/amlouki"]
+  }
+  </script>
 </head>
-
-<body itemscope itemtype="https://schema.org/WebPage">
-
-  <!-- ============================================================
-       NAVIGATION
-       ============================================================ -->
-
-  <header class="en-tete" role="banner" id="en-tete-principal">
-
-    <!-- Masthead — Logo journal -->
-    <div class="conteneur">
-      <div class="en-tete-masthead">
-        <a href="/admin/connexion.html" class="lien-admin-discret" aria-label="Accès administration">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-        </a>
-        <a href="/" class="logo-journal" aria-label="Accueil">
-          <span data-contenu="site-nom">Portfolio</span>
-        </a>
-        <span class="sous-titre-journal" data-contenu="slogan"></span>
-        <!-- Bouton hamburger mobile -->
-        <button class="bouton-hamburger" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="menu-mobile" id="btn-hamburger">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="6" x2="20" y2="6"/>
-            <line x1="4" y1="12" x2="20" y2="12"/>
-            <line x1="4" y1="18" x2="20" y2="18"/>
-          </svg>
-        </button>
-      </div>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="Abdel-hamid Mahamat Louki — Accueil">
+        <span class="brand-mark" aria-hidden="true">AM</span>
+        <span class="brand-text"><strong>MAHAMAT LOUKI</strong><small>CYBERSÉCURITÉ</small></span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="navigation-principale" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="navigation-principale" data-navigation data-open="false" aria-label="Navigation principale">
+        <a href="/">Accueil</a>
+        <a href="/projets.html">Projets</a>
+        <a href="/a-propos.html">À propos</a>
+        <a href="/cv.html">CV</a>
+        <a class="nav-cta" href="/contact.html">Me contacter</a>
+      </nav>
     </div>
-
-    <!-- Navigation rubriques -->
-    <nav class="nav-rubriques" aria-label="Navigation principale">
-      <div class="conteneur">
-        <div class="nav-rubriques-interieur" role="list">
-          <a href="/" class="nav-lien actif" role="listitem" aria-current="page">
-            <svg class="nav-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            Accueil
-          </a>
-          <a href="/a-propos.html" class="nav-lien" role="listitem">
-            <svg class="nav-icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
-            À propos
-          </a>
-          <a href="/projets.html" class="nav-lien" role="listitem">
-            <svg class="nav-icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            Projets
-          </a>
-          <a href="/blog/index.html" class="nav-lien" role="listitem">
-            <svg class="nav-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
-            Blog
-          </a>
-          <a href="/contact.html" class="nav-lien" role="listitem">
-            <svg class="nav-icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            Contact
-          </a>
-        </div>
-      </div>
-    </nav>
   </header>
 
-  <!-- Menu mobile -->
-  <div class="menu-mobile" id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu de navigation mobile" hidden>
-    <div class="menu-mobile-en-tete">
-      <span class="logo-journal" style="font-size: var(--taille-2xl)" data-contenu="site-nom">Portfolio</span>
-      <button class="btn btn-contour btn-icone" id="btn-fermer-menu" aria-label="Fermer le menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-        </svg>
-      </button>
+  <main id="contenu">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="availability">Recherche stage PFE · 6 mois · 2027</div>
+          <div class="kicker">Élève ingénieur · 5e année</div>
+          <h1>Abdel-hamid<br><span>Mahamat Louki.</span></h1>
+          <p class="hero-subtitle">Cybersécurité · Infrastructures · Cloud</p>
+          <p class="lead">Je conçois et sécurise des infrastructures réseau, système et Cloud, avec une attention particulière portée à l’intégration de solutions, à la gestion des identités et aux certificats numériques.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/projets.html">Découvrir mes projets <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="/assets/cv-abdel-hamid-mahamat-louki.pdf" download>Télécharger mon CV</a>
+          </div>
+          <ul class="focus-list" aria-label="Domaines de spécialisation">
+            <li>Sécurité des infrastructures</li>
+            <li>Intégration de solutions</li>
+            <li>Cloud</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <img src="/assets/images/portrait.png" alt="Portrait d’Abdel-hamid Mahamat Louki sur fond jaune" width="997" height="1280" fetchpriority="high" decoding="async">
+          <div class="hero-caption"><span>Casablanca, Maroc</span><span>Sécurité & gestion des risques</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hero-facts" aria-label="Informations clés">
+      <div class="container facts-grid">
+        <div class="fact"><strong>Stage PFE recherché</strong><span>6 mois · à partir de 2027</span></div>
+        <div class="fact"><strong>Formation d’ingénieur</strong><span>Sécurité et gestion des risques</span></div>
+        <div class="fact"><strong>Expérience en entreprise</strong><span>Réseaux & sécurité chez Computime</span></div>
+      </div>
     </div>
-    <nav class="menu-mobile-nav" aria-label="Navigation mobile">
-      <a href="/" class="menu-mobile-lien">
-        Accueil
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-      <a href="/a-propos.html" class="menu-mobile-lien">
-        À propos
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-      <a href="/projets.html" class="menu-mobile-lien">
-        Projets
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-      <a href="/blog/index.html" class="menu-mobile-lien">
-        Blog
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-      <a href="/contact.html" class="menu-mobile-lien">
-        Contact
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-    </nav>
-  </div>
-  <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
 
-  <!-- ============================================================
-       CONTENU PRINCIPAL
-       ============================================================ -->
-
-  <main class="contenu-principal" id="contenu-principal" role="main">
-
-    <!-- ============================================================
-         SECTION HÉROS — Portrait éditorial, collage
-         ============================================================ -->
-
-    <section class="section-hero" aria-labelledby="titre-hero">
-      <div class="conteneur">
-        <div class="hero-grille">
-
-          <!-- Contenu texte gauche -->
-          <div class="hero-contenu">
-
-            <!-- Étiquette volante — genre éditorial -->
-            <div class="etiquettes-hero" aria-hidden="true">
-              <span class="etiquette-volante etiquette-jaune etiquette-inclinee-2" data-contenu="site-numero">N° 001</span>
-              <span class="etiquette-volante etiquette-inclinee-moins-1" style="margin-left: var(--espace-4);" data-contenu="site-edition">Édition 2026</span>
-            </div>
-
-            <!-- Kicker -->
-            <span class="kicker" id="sous-titre-hero" data-contenu="auteur-titre"></span>
-
-            <!-- Manchette principale -->
-            <h1 class="manchette" id="titre-hero">
-              <span data-contenu="auteur-prenom">Prénom</span><br>
-              <em data-contenu="auteur-nom-famille">Nom</em>
-            </h1>
-
-            <!-- Chapô -->
-            <p class="chapeau hero-chapo" data-contenu="auteur-bio"></p>
-
-            <!-- Filet de séparation -->
-            <div class="filet-epais hero-filet" aria-hidden="true"></div>
-
-            <!-- Métriques éditoriales (compteurs réels renseignés par app.js) -->
-            <div class="hero-metriques" role="list" aria-label="Statistiques clés">
-              <div class="metrique-item" role="listitem">
-                <div class="metrique-nombre" data-mesure="projets" aria-label="Projets réalisés">—</div>
-                <div class="metrique-label">Projets réalisés</div>
-              </div>
-              <div class="metrique-separateur" aria-hidden="true"></div>
-              <div class="metrique-item" role="listitem">
-                <div class="metrique-nombre" data-mesure="articles" aria-label="Articles publiés">—</div>
-                <div class="metrique-label">Articles publiés</div>
-              </div>
-              <div class="metrique-separateur" aria-hidden="true"></div>
-              <div class="metrique-item" role="listitem">
-                <div class="metrique-nombre" data-contenu="annee-valeur" aria-label="Année d'études"></div>
-                <div class="metrique-label" data-contenu="annee-libelle"></div>
-              </div>
-            </div>
-
-            <!-- Actions -->
-            <div class="hero-actions">
-              <a href="/projets.html" class="btn btn-primaire btn-lg" aria-label="Voir mes projets">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                Voir mes projets
-              </a>
-              <a href="/contact.html" class="btn btn-contour btn-lg" aria-label="Me contacter">
-                Me contacter
-              </a>
-            </div>
-
-            <!-- Liens sociaux -->
-            <div class="hero-sociaux" aria-label="Réseaux sociaux">
-              <a href="#" class="lien-social" aria-label="GitHub" rel="noopener noreferrer" target="_blank" data-contenu="github">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-              </a>
-              <a href="#" class="lien-social" aria-label="LinkedIn" rel="noopener noreferrer" target="_blank" data-contenu="linkedin">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-              </a>
-              <a href="mailto:" class="lien-social" aria-label="Envoyer un email" data-contenu="email">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              </a>
-            </div>
+    <section class="section" aria-labelledby="projets-titre">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Réalisations sélectionnées</div>
+            <h2 id="projets-titre">Concevoir. Sécuriser.<br>Documenter.</h2>
           </div>
-
-          <!-- Portrait éditorial droit -->
-          <div class="hero-portrait-zone" aria-hidden="true">
-            <!-- Fond texturé -->
-            <div class="portrait-fond-journal">
-              <div class="portrait-fond-colonnes"></div>
-            </div>
-
-            <!-- Cadre principal du portrait -->
-            <div class="portrait-cadre">
-              <!-- Image portrait — PNG transparent requis -->
-              <div class="portrait-image-wrapper halftone-conteneur">
-                <img
-                  src="/assets/images/portrait.png"
-                  alt=""
-                  data-contenu="auteur-photo"
-                  class="portrait-image portrait-editorial"
-                  width="460"
-                  height="580"
-                  loading="eager"
-                  decoding="async"
-                  fetchpriority="high"
-                >
-                <!-- Trame halftone overlay -->
-                <div class="halftone-overlay" aria-hidden="true"></div>
-              </div>
-            </div>
-
-            <!-- Étiquettes flottantes collage -->
-            <div class="portrait-etiquettes">
-              <div class="etiquette-flottante etiquette-flottante-1 feuille-papier">
-                <div class="etiquette-flottante-icone" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                </div>
-                <div class="etiquette-flottante-texte" data-contenu="carte-1-titre"></div>
-                <div class="etiquette-flottante-sous" data-contenu="carte-1-sous"></div>
-              </div>
-
-              <div class="etiquette-flottante etiquette-flottante-2 feuille-papier">
-                <div class="etiquette-flottante-icone" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                </div>
-                <div class="etiquette-flottante-texte" data-contenu="carte-2-titre"></div>
-                <div class="etiquette-flottante-sous" data-contenu="carte-2-sous"></div>
-              </div>
-
-              <div class="etiquette-flottante etiquette-flottante-3 feuille-papier">
-                <div class="etiquette-flottante-icone" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                </div>
-                <div class="etiquette-flottante-texte" data-contenu="carte-3-titre"></div>
-                <div class="etiquette-flottante-sous" data-contenu="carte-3-sous"></div>
-              </div>
-            </div>
-
-            <!-- Tampon superposé -->
-            <div class="portrait-tampon tampon tampon-rouge" aria-hidden="true">Certifié</div>
-
-            <!-- Numéro décoratif -->
-            <div class="portrait-numero" aria-hidden="true">01</div>
-          </div>
-
+          <p>Quatre projets académiques et techniques centrés sur la segmentation, la détection, la haute disponibilité et la confiance numérique.</p>
+        </div>
+        <div class="projects-grid" data-project-list>
+          <noscript>
+            <ul class="noscript-list">
+              <li><a href="/projets/atlaslog-infrastructure-hybride.html">AtlasLog — Infrastructure hybride sécurisée</a></li>
+              <li><a href="/projets/cloud-soc-wazuh.html">Architecture Cloud sécurisée & SOC Wazuh</a></li>
+              <li><a href="/projets/architecture-opnsense.html">Architecture réseau sécurisée — OPNsense</a></li>
+              <li><a href="/projets/pki-wireguard.html">PKI hiérarchique & communications sécurisées</a></li>
+            </ul>
+          </noscript>
+        </div>
+        <div class="actions">
+          <a class="text-link internal" href="/projets.html">Voir la démarche détaillée</a>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         SECTION PROJETS VEDETTES
-         ============================================================ -->
-
-    <section class="section section-projets" aria-labelledby="titre-projets">
-      <div class="conteneur">
-
-        <!-- En-tête section — style manchette -->
-        <div class="section-header-editorial">
-          <div class="filet-epais" aria-hidden="true"></div>
-          <div class="flex aligner-centre justifier-entre" style="padding: var(--espace-3) 0;">
-            <h2 class="titre-section-editorial" id="titre-projets">
-              Projets Sélectionnés
-            </h2>
-            <a href="/projets.html" class="lien-voir-tout" aria-label="Voir tous les projets">
-              Voir tout
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-          <div class="filet-double" aria-hidden="true"></div>
+    <section class="section section-surface" aria-labelledby="expertise-titre">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">Expertise technique</div><h2 id="expertise-titre">Une approche de bout en bout.</h2></div>
+          <a class="text-link internal" href="/a-propos.html#competences">Toutes mes compétences</a>
         </div>
-
-        <!-- Grille projets -->
-        <div class="grille-projets" id="grille-projets" role="list" aria-live="polite" aria-label="Projets vedettes">
-          <!-- Chargé dynamiquement par projets.js -->
-          <!-- Placeholders de chargement -->
-          <article class="carte-projet squelette-carte" role="listitem" aria-label="Chargement en cours">
-            <div class="squelette-image"></div>
-            <div class="carte-projet-corps">
-              <div class="squelette-texte squelette-court"></div>
-              <div class="squelette-texte squelette-long"></div>
-              <div class="squelette-texte squelette-moyen"></div>
-            </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">NET</div>
+            <h3>Réseaux & sécurité</h3>
+            <ul class="skill-list">
+              <li>pfSense, OPNsense, CARP/pfsync</li>
+              <li>VLAN, DMZ, ACL et segmentation</li>
+              <li>OSPF, VRRP, WireGuard, OpenVPN</li>
+            </ul>
           </article>
-          <article class="carte-projet squelette-carte" role="listitem" aria-label="Chargement en cours">
-            <div class="squelette-image"></div>
-            <div class="carte-projet-corps">
-              <div class="squelette-texte squelette-court"></div>
-              <div class="squelette-texte squelette-long"></div>
-              <div class="squelette-texte squelette-moyen"></div>
-            </div>
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">SYS</div>
+            <h3>Systèmes & virtualisation</h3>
+            <ul class="skill-list">
+              <li>Linux, Windows Server, AD DS, GPO</li>
+              <li>VMware ESXi, Workstation, GNS3</li>
+              <li>Docker, SAN/iSCSI et NAS</li>
+            </ul>
           </article>
-          <article class="carte-projet squelette-carte" role="listitem" aria-label="Chargement en cours">
-            <div class="squelette-image"></div>
-            <div class="carte-projet-corps">
-              <div class="squelette-texte squelette-court"></div>
-              <div class="squelette-texte squelette-long"></div>
-              <div class="squelette-texte squelette-moyen"></div>
-            </div>
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">SOC</div>
+            <h3>Détection, Cloud & PKI</h3>
+            <ul class="skill-list">
+              <li>Wazuh SIEM/EDR, Suricata, Zabbix</li>
+              <li>AWS : VPC, EC2, ALB, S3, IAM</li>
+              <li>OpenSSL, TLS, LUKS et certificats</li>
+            </ul>
           </article>
         </div>
-
       </div>
     </section>
 
-    <!-- ============================================================
-         SECTION À PROPOS — Style interview journal
-         ============================================================ -->
-
-    <section class="section section-apropos" aria-labelledby="titre-apropos">
-      <div class="conteneur">
-        <div class="apropos-grille">
-
-          <!-- Colonne texte -->
-          <div class="apropos-contenu">
-            <div class="section-header-editorial">
-              <div class="filet-epais" aria-hidden="true"></div>
-              <h2 class="titre-section-editorial" id="titre-apropos" style="padding: var(--espace-3) 0;">
-                Qui suis-je ?
-              </h2>
-              <div class="filet-double" aria-hidden="true"></div>
-            </div>
-
-            <div class="apropos-texte prose" itemscope itemtype="https://schema.org/Person">
-              <p class="chapeau" itemprop="description" data-contenu="auteur-bio">
-                Étudiant en ingénierie de la sécurité informatique, passionné par la cybersécurité, le développement web et l'écriture technique. Sur ce blog, je partage mes projets, mes réflexions et mes découvertes.
-              </p>
-
-              <p>
-                Mon approche croise la rigueur de l'ingénierie de la sécurité informatique
-                et une sensibilité éditoriale : je conçois, développe et documente des
-                outils et des interfaces numériques, en privilégiant la clarté et la sobriété.
-              </p>
-
-              <p>
-                J'écris sur la sécurité informatique, le développement web et la culture numérique,
-                avec le souci d'une écriture claire, informée et structurée.
-              </p>
-            </div>
-
-            <div style="margin-top: var(--espace-8);">
-              <a href="/a-propos.html" class="btn btn-accent" aria-label="En savoir plus sur mon parcours">
-                Lire mon parcours complet
-              </a>
-            </div>
-          </div>
-
-          <!-- Colonne compétences — style journal -->
-          <div class="apropos-competences">
-            <h3 class="competences-titre">
-              <span class="rubrique">Expertise technique</span>
-            </h3>
-            <div id="liste-competences" role="list" aria-label="Compétences techniques">
-              <!-- Chargé dynamiquement -->
-            </div>
-
-            <!-- Certifications -->
-            <div class="certifications-bloc" aria-label="Certifications">
-              <span class="kicker">Certifications</span>
-              <div id="liste-certifications" role="list">
-                <!-- Chargé dynamiquement -->
-              </div>
-            </div>
-          </div>
-
+    <section class="section" aria-labelledby="experience-titre">
+      <div class="container experience-feature">
+        <div class="experience-meta">
+          <div class="kicker">Expérience professionnelle</div>
+          <h2 id="experience-titre">Computime<br>S.A.R.L.</h2>
+          <p class="date">Février — Juillet 2026 · Casablanca</p>
+          <a class="text-link internal" href="/a-propos.html#parcours">Voir mon parcours</a>
+        </div>
+        <div class="experience-content">
+          <h3>Stagiaire Ingénieur Réseaux & Sécurité</h3>
+          <p class="company">Conception, sécurisation et administration d’infrastructures d’entreprise.</p>
+          <ul class="check-list">
+            <li><strong>Architecture réseau :</strong> conception et simulation sous GNS3 d’une infrastructure redondante avec VRRP, Rapid-PVST+ et OSPF Area 0.</li>
+            <li><strong>Sécurité périmétrique :</strong> déploiement d’un cluster pfSense avec CARP/pfsync, Multi-WAN et VPN OpenVPN appuyé sur une PKI interne.</li>
+            <li><strong>Infrastructure systèmes :</strong> administration de VMware ESXi 7, stockage SAN/iSCSI, TrueNAS et services Windows Server avec AD DS et GPO.</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         SECTION BLOG — Grille éditoriale
-         ============================================================ -->
-
-    <section class="section section-blog" aria-labelledby="titre-blog">
-      <div class="conteneur">
-
-        <div class="section-header-editorial">
-          <div class="filet-epais" aria-hidden="true"></div>
-          <div class="flex aligner-centre justifier-entre" style="padding: var(--espace-3) 0;">
-            <h2 class="titre-section-editorial" id="titre-blog">
-              Dernières Publications
-            </h2>
-            <a href="/blog/index.html" class="lien-voir-tout" aria-label="Voir toutes les publications">
-              Tout lire
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-          <div class="filet-double" aria-hidden="true"></div>
+    <section class="section section-dark" aria-labelledby="contact-cta">
+      <div class="container cta-panel">
+        <div>
+          <div class="kicker">Stage PFE · 2027</div>
+          <h2 id="contact-cta">Parlons sécurité,<br>infrastructures et Cloud.</h2>
+          <p>Disponible pour un stage de fin d’études de 6 mois en 2027.</p>
         </div>
-
-        <!-- Grille blog — layout journal avec vedette -->
-        <div class="grille-blog-accueil" id="grille-blog" role="list" aria-label="Derniers articles">
-          <!-- Chargé dynamiquement par blog.js -->
-        </div>
-
+        <a class="btn btn-accent" href="/contact.html">Discuter d’une opportunité <span aria-hidden="true">↗</span></a>
       </div>
     </section>
-
-    <!-- ============================================================
-         SECTION EXPÉRIENCE — Frise chronologique
-         ============================================================ -->
-
-    <section class="section section-experience fond-journal" aria-labelledby="titre-experience">
-      <div class="conteneur">
-        <div class="section-header-editorial">
-          <div class="filet-epais" aria-hidden="true"></div>
-          <h2 class="titre-section-editorial" id="titre-experience" style="padding: var(--espace-3) 0;">
-            Parcours professionnel
-          </h2>
-          <div class="filet-double" aria-hidden="true"></div>
-        </div>
-
-        <div class="grille-2 experience-grille" style="margin-top: var(--espace-10);">
-          <div id="frise-experience" class="frise-chronologique" role="list" aria-label="Expériences professionnelles">
-            <!-- Chargé dynamiquement -->
-          </div>
-          <div id="frise-formation" class="frise-chronologique" role="list" aria-label="Formations">
-            <!-- Chargé dynamiquement -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION CONTACT — Appel à l'action
-         ============================================================ -->
-
-    <section class="section section-contact" aria-labelledby="titre-contact">
-      <div class="conteneur">
-        <div class="contact-bloc">
-
-          <!-- Décoration typographique -->
-          <div class="contact-numero" aria-hidden="true">C</div>
-
-          <div class="contact-contenu">
-            <span class="kicker">Travaillons ensemble</span>
-            <h2 class="titre-grand" id="titre-contact" style="font-size: clamp(var(--taille-3xl), 5vw, var(--taille-5xl));">
-              Un projet en tête ?<br>
-              <em>Parlons-en.</em>
-            </h2>
-            <p class="chapeau" style="margin-top: var(--espace-6); max-width: 54ch;" data-contenu="disponibilite-texte"></p>
-            <div class="contact-actions" style="margin-top: var(--espace-8);">
-              <a href="mailto:" class="btn btn-primaire btn-lg" aria-label="Envoyer un email" data-contenu="email">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                Écrire un email
-              </a>
-              <a href="/contact.html" class="btn btn-contour btn-lg" aria-label="Formulaire de contact complet">
-                Formulaire de contact
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- ============================================================
-       PIED DE PAGE
-       ============================================================ -->
-
-  <footer class="pied-de-page" role="contentinfo" itemscope itemtype="https://schema.org/WPFooter">
-
-    <div class="conteneur">
-      <div class="pied-grille">
-
-        <!-- Colonne principale — Description -->
-        <div class="pied-colonne-principale">
-          <div class="logo-journal" style="font-size: var(--taille-2xl); color: var(--couleur-fond); margin-bottom: var(--espace-4);" data-contenu="site-nom">Portfolio</div>
-          <p style="font-family: var(--police-corps); font-size: var(--taille-sm); color: rgba(240,235,224,0.55); line-height: var(--ligne-lache); max-width: 30ch;">
-            <span data-contenu="footer-description"></span>
-          </p>
-          <div class="pied-sociaux" style="margin-top: var(--espace-6);">
-            <a href="#" class="lien-social pied-social" aria-label="GitHub" rel="noopener noreferrer" target="_blank" data-contenu="github">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-            </a>
-            <a href="#" class="lien-social pied-social" aria-label="LinkedIn" rel="noopener noreferrer" target="_blank" data-contenu="linkedin">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a href="mailto:" class="lien-social pied-social" aria-label="Envoyer un email" data-contenu="email">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Navigation -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
         <div>
-          <h3 class="pied-section-titre">Navigation</h3>
-          <nav aria-label="Navigation pied de page">
-            <a href="/"                  class="pied-lien">Accueil</a>
-            <a href="/a-propos.html"     class="pied-lien">À propos</a>
-            <a href="/projets.html"      class="pied-lien">Projets</a>
-            <a href="/blog/index.html"   class="pied-lien">Blog</a>
-            <a href="/contact.html"      class="pied-lien">Contact</a>
-          </nav>
+          <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">AM</span><span class="brand-text"><strong>MAHAMAT LOUKI</strong><small>CYBERSÉCURITÉ</small></span></a>
+          <p class="footer-description">Élève ingénieur en cybersécurité — sécurité des infrastructures, intégration de solutions et Cloud.</p>
         </div>
-
-        <!-- Blog -->
-        <div>
-          <h3 class="pied-section-titre">Blog</h3>
-          <nav aria-label="Navigation blog">
-            <a href="/blog/index.html"        class="pied-lien">Tous les articles</a>
-            <a href="/blog/index.html?cat=design"  class="pied-lien">Design</a>
-            <a href="/blog/index.html?cat=code"    class="pied-lien">Code</a>
-            <a href="/blog/index.html?cat=culture" class="pied-lien">Culture</a>
-          </nav>
-        </div>
-
-        <!-- Légal -->
-        <div>
-          <h3 class="pied-section-titre">Informations</h3>
-          <nav aria-label="Informations légales">
-            <a href="/mentions-legales.html"    class="pied-lien">Mentions légales</a>
-            <a href="/confidentialite.html"     class="pied-lien">Confidentialité</a>
-            <a href="/sitemap.xml"              class="pied-lien">Plan du site</a>
-            <a href="/admin/connexion.html"     class="pied-lien">Administration</a>
-          </nav>
-        </div>
-
+        <div><h2 class="footer-title">Navigation</h2><nav class="footer-links" aria-label="Navigation de pied de page"><a href="/projets.html">Projets</a><a href="/a-propos.html">À propos</a><a href="/cv.html">CV</a><a href="/contact.html">Contact</a></nav></div>
+        <div><h2 class="footer-title">Me suivre</h2><div class="footer-links"><a href="https://github.com/dirdaymi" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/amlouki" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:am.louki@outlook.fr">Email</a></div></div>
       </div>
-
-      <!-- Ligne de copyright -->
-      <div class="pied-bas">
-        <p class="pied-copyright">
-          &copy; <span data-contenu="annee-copyright">2024</span> <span data-contenu="auteur-nom"></span>.
-          Tous droits réservés.
-        </p>
-      </div>
+      <div class="footer-bottom"><p>© <span data-current-year>2026</span> Abdel-hamid Mahamat Louki.</p><p><a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a></p></div>
     </div>
-
   </footer>
-
-  <!-- Bouton retour en haut -->
-  <button
-    class="btn-haut-page"
-    id="btn-haut-page"
-    aria-label="Retourner en haut de la page"
-    hidden
-  >
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-      <path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>
-    </svg>
-  </button>
-
-  <!-- ============================================================
-       SCRIPTS — Chargement différé
-       ============================================================ -->
-
-  <!-- Script principal — module ES6 -->
-  <script type="module" src="/scripts/app.js"></script>
-
+  <script type="module" src="/scripts/main.js"></script>
 </body>
 </html>
