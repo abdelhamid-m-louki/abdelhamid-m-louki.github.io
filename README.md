@@ -28,7 +28,7 @@ La commande contrôle notamment les pages HTML, les liens locaux, les images des
 - **Textes des études de cas :** fichiers dans `projets/`
 - **Profil et compétences :** `index.html` et `a-propos.html`
 - **Coordonnées et formulaire :** `contact.html`
-- **CV imprimable :** `cv.html` et `styles/cv.css`
+- **Visionneuse du CV PDF :** `cv.html` et `styles/cv.css`
 - **Design global :** `styles/main.css`
 - **Schémas :** `assets/projets/`
 
@@ -36,9 +36,9 @@ Les informations essentielles sont écrites directement dans le HTML. Seules les
 
 ## CV en PDF
 
-Le PDF téléchargeable se trouve dans `assets/cv-abdel-hamid-mahamat-louki.pdf`. La version HTML reste accessible dans `/cv.html` avec un bouton d’impression.
+Le PDF téléchargeable se trouve dans `assets/CV_Abdel-hamid_Mahamat_Louki_PFE_2027.pdf`. La page `/cv.html` affiche directement ce document dans une visionneuse PDF et propose son ouverture dans un nouvel onglet ainsi que son téléchargement.
 
-Après modification du CV, ouvrir `/cv.html`, choisir **Imprimer le CV**, sélectionner « Enregistrer au format PDF », puis remplacer le fichier PDF dans `assets/`. Le téléphone apparaît uniquement dans le CV, pas sur la page Contact.
+Pour actualiser le CV, remplacer ce fichier en conservant le même nom. Les liens de l’accueil, de la page À propos et de la page CV utiliseront alors tous la nouvelle version. Le téléphone apparaît uniquement dans le CV, pas sur la page Contact.
 
 ## Formulaire de contact
 

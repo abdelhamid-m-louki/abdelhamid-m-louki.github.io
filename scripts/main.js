@@ -62,13 +62,17 @@ function carteProjet(projet) {
         <img src="${projet.image}" alt="${projet.imageAlt}" width="800" height="450" loading="lazy" decoding="async">
       </a>
       <div class="project-card-body">
-        <div class="project-number">${projet.numero} · ${projet.categorie}</div>
+        <div class="project-card-meta">
+          <span class="project-number">CASE / ${projet.numero}</span>
+          <span class="project-category">${projet.categorie}</span>
+        </div>
         <h3><a href="${projet.url}">${projet.titre}</a></h3>
         <p>${projet.resume}</p>
         <ul class="project-tags" aria-label="Technologies principales">
           ${projet.technologies.map((technologie) => `<li class="tag">${technologie}</li>`).join('')}
         </ul>
-        <a class="text-link internal" href="${projet.url}">Découvrir l’étude de cas</a>
+        <a class="text-link internal" href="${projet.url}">Ouvrir l’étude de cas</a>
+        <span class="project-open" aria-hidden="true">↗</span>
       </div>
     </article>`;
 }
