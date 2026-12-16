@@ -59,7 +59,7 @@ function carteProjet(projet) {
   return `
     <article class="project-card">
       <a class="project-card-image" href="${projet.url}" aria-label="Lire l’étude de cas : ${projet.titre}">
-        <img src="${projet.image}" alt="${projet.imageAlt}" width="800" height="450" loading="lazy" decoding="async">
+        <img src="${projet.image}" alt="${projet.imageAlt}" width="1200" height="675" loading="lazy" decoding="async">
       </a>
       <div class="project-card-body">
         <div class="project-card-meta">
@@ -71,8 +71,10 @@ function carteProjet(projet) {
         <ul class="project-tags" aria-label="Technologies principales">
           ${projet.technologies.map((technologie) => `<li class="tag">${technologie}</li>`).join('')}
         </ul>
-        <a class="text-link internal" href="${projet.url}">Ouvrir l’étude de cas</a>
-        <span class="project-open" aria-hidden="true">↗</span>
+        <div class="project-card-actions">
+          <a class="text-link internal" href="${projet.url}">Étude de cas</a>
+          <a class="text-link" href="${projet.github}" target="_blank" rel="noopener noreferrer" aria-label="Consulter ${projet.titre} sur GitHub">GitHub</a>
+        </div>
       </div>
     </article>`;
 }

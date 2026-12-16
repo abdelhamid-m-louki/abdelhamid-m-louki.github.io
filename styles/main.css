@@ -263,8 +263,7 @@ strong { font-weight: 650; }
 .project-card h3 a:hover { color: var(--accent); }
 .project-card p { margin-bottom: 22px; font-size: .87rem; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 23px; padding: 0; list-style: none; }
-.project-card .text-link { margin-top: auto; }
-.project-open { position: absolute; right: 23px; bottom: 23px; color: var(--accent); font-family: var(--mono); }
+.project-card-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: auto; }
 .noscript-list { padding-left: 20px; }
 
 /* Compétences et contenu */
@@ -487,7 +486,6 @@ a.contact-item:hover { border-color: var(--accent); }
   .skills-grid { grid-template-columns: 1fr; }
   .project-card-body { padding: 22px; }
   .project-card-meta { margin-bottom: 18px; }
-  .project-open { display: none; }
   .experience-content { padding-left: 20px; }
   .experience-content h3 { font-size: 1.35rem; }
   .check-list li { padding-left: 34px; font-size: .87rem; }
