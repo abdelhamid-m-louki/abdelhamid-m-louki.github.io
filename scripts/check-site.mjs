@@ -42,6 +42,12 @@ for (const fichier of fichiers) {
   const nombreH1 = (contenu.match(/<h1\b/g) || []).length;
   if (nombreH1 !== 1) erreurs.push(`${fichier} : ${nombreH1} titres h1 (1 attendu)`);
 
+  for (const correspondance of contenu.matchAll(/<img\b[^>]*>/gi)) {
+    const balise = correspondance[0];
+    if (!/\bsrc\s*=\s*["'][^"']+["']/i.test(balise)) erreurs.push(`${fichier} : image sans attribut src`);
+    if (!/\balt\s*=\s*["'][^"']*["']/i.test(balise)) erreurs.push(`${fichier} : image sans attribut alt`);
+  }
+
   for (const correspondance of contenu.matchAll(/(?:href|src)=["']([^"']*)["']/gi)) {
     const lien = correspondance[1].trim();
     if (!lien || lien === '#') {
@@ -55,6 +61,9 @@ for (const fichier of fichiers) {
 }
 
 for (const projet of projets) {
+  for (const champ of ['github', 'sourceUrl', 'role', 'livrables']) {
+    if (!projet[champ]) erreurs.push(`content/projets.js : champ ${champ} manquant pour ${projet.slug}`);
+  }
   for (const ressource of [projet.url, projet.image]) {
     const cible = cheminLocal(ressource);
     if (cible && !(await existe(cible))) erreurs.push(`content/projets.js : ressource introuvable (${ressource})`);

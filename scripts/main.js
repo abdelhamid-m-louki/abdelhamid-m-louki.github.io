@@ -68,12 +68,17 @@ function carteProjet(projet) {
         </div>
         <h3><a href="${projet.url}">${projet.titre}</a></h3>
         <p>${projet.resume}</p>
+        <dl class="project-card-details">
+          <div><dt>Rôle</dt><dd>${projet.role}</dd></div>
+          <div><dt>Livrables</dt><dd>${projet.livrables}</dd></div>
+        </dl>
+        <p class="project-source">Source technique : <a href="${projet.sourceUrl}" target="_blank" rel="noopener noreferrer">${projet.sourceLabel}</a></p>
         <ul class="project-tags" aria-label="Technologies principales">
           ${projet.technologies.map((technologie) => `<li class="tag">${technologie}</li>`).join('')}
         </ul>
         <div class="project-card-actions">
           <a class="text-link internal" href="${projet.url}">Étude de cas</a>
-          <a class="text-link" href="${projet.github}" target="_blank" rel="noopener noreferrer" aria-label="Consulter ${projet.titre} sur GitHub">GitHub</a>
+          <a class="text-link" href="${projet.github}" target="_blank" rel="noopener noreferrer" aria-label="Consulter le dépôt de ${projet.titre} sur GitHub">Dépôt GitHub</a>
         </div>
       </div>
     </article>`;
