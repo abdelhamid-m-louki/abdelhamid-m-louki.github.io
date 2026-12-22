@@ -1,4 +1,5 @@
 import { projets } from '../content/projets.js';
+import { asciiPortrait } from '../content/ascii-portrait.js';
 
 const navToggle = document.querySelector('[data-nav-toggle]');
 const navigation = document.querySelector('[data-navigation]');
@@ -87,4 +88,10 @@ function carteProjet(projet) {
 
 document.querySelectorAll('[data-project-list]').forEach((conteneur) => {
   conteneur.innerHTML = projets.map(carteProjet).join('');
+});
+
+document.querySelectorAll('[data-ascii-bg]').forEach((conteneur) => {
+  const art = document.createElement('pre');
+  art.textContent = asciiPortrait;
+  conteneur.appendChild(art);
 });
