@@ -78,6 +78,7 @@ function carteProjet(projet) {
         </ul>
         <div class="project-card-actions">
           <a class="text-link internal" href="${projet.url}">Étude de cas</a>
+          ${projet.portal ? `<a class="text-link" href="${projet.portal}" target="_blank" rel="noopener noreferrer">Portail de pilotage</a>` : ''}
           <a class="text-link" href="${projet.github}" target="_blank" rel="noopener noreferrer" aria-label="Consulter le dépôt de ${projet.titre} sur GitHub">Dépôt GitHub</a>
         </div>
       </div>
